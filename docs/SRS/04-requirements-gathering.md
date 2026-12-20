@@ -82,7 +82,7 @@ Each requirements card should include:
 - Source or evidence reference (screen, API route, database object, or stakeholder decision).
 - Links to related use cases, design elements, and test cases.
 
-The Trello workspace has not yet been connected or a live board created. Therefore, this section defines the agreed tracking structure; it does not claim that cards have already been entered or that project work has been tracked in a live Trello board.
+A private Trello board named **AquaBio — Project Plan** has now been created at https://trello.com/b/tcOkmoTi/aquabio-project-plan. It contains the five lists defined above: Product Backlog, Ready, In Progress, Review / Testing, and Done. Initial cards have been entered for reviewing the current SRS drafts and preparing the remaining FR, NFR, SDP, SDD, and STP deliverables. The board is now the active work-tracking location; its cards will be updated as requirements are reviewed and completed.
 
 ## 3.6 Validation and change control
 
