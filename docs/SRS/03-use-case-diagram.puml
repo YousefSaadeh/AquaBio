@@ -1,0 +1,87 @@
+@startuml AquaBio_Use_Case_Diagram
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "App User" as User
+actor "Cashier Workflow User" as Cashier
+actor "Gemini AI Service" as Gemini
+actor "Open-Meteo Weather Service" as OpenMeteo
+actor "Firebase Cloud Messaging" as FCM
+
+Cashier --|> User
+
+rectangle "AquaBio System" {
+  package "Aquarium Management" {
+    usecase "Sign In" as UC01
+    usecase "View Fish Catalog" as UC02
+    usecase "Create Aquarium" as UC03
+    usecase "View Own Aquariums" as UC04
+    usecase "Delete Aquarium" as UC05
+    usecase "Check Fish Compatibility" as UC06
+    usecase "Add Fish to Aquarium" as UC07
+    usecase "Remove Fish from Aquarium" as UC08
+    usecase "Complete Maintenance Task" as UC09
+  }
+
+  package "AI Fish-Care Assistance" {
+    usecase "Consult AI Doctor" as UC10
+  }
+
+  package "Customer Loyalty" {
+    usecase "View Loyalty Information" as UC11
+    usecase "Generate Customer QR Token" as UC12
+    usecase "Redeem Loyalty Points" as UC13
+    usecase "Use Voucher" as UC14
+    usecase "View Points History" as UC15
+    usecase "Scan Customer QR and
+Record Purchase" as UC16
+  }
+
+  package "Automated Monitoring" {
+    usecase "Run Scheduled Weather Monitoring" as UC17
+    usecase "Run Scheduled Maintenance Reminders" as UC18
+  }
+}
+
+User -- UC01
+User -- UC02
+User -- UC03
+User -- UC04
+User -- UC05
+User -- UC06
+User -- UC07
+User -- UC08
+User -- UC09
+User -- UC10
+User -- UC11
+User -- UC12
+User -- UC13
+User -- UC14
+User -- UC15
+
+Cashier -- UC16
+
+Gemini -- UC10
+OpenMeteo -- UC17
+FCM -- UC17
+FCM -- UC18
+
+note right of Cashier
+  Cashier is a business-workflow
+  specialization of App User.
+  The current implementation does
+  not enforce a separate cashier role.
+end note
+
+note bottom of UC17
+  Scheduled by the backend
+  background service.
+end note
+
+note bottom of UC18
+  Scheduled by the backend
+  background service.
+end note
+
+@enduml
