@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "110995963124",
+    "project_id": "aquabio-b3d12",
+    "storage_bucket": "aquabio-b3d12.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:110995963124:android:26244c074a047c587632a1",
+        "android_client_info": {
+          "package_name": "com.example.aquabio_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCs6hwIhujKF4vX_ENO8uGKp7O85Jl7l5E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

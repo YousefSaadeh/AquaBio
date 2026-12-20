@@ -1,0 +1,48 @@
+﻿# Flutter / Dart
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.plugin_symlinks/
+**/ephemeral/
+**/.gradle/
+**/.kotlin/
+**/.cxx/
+**/coverage/
+**/*.iml
+**/.idea/
+**/android/local.properties
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/Pods/
+**/DerivedData/
+
+# .NET
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+**/*.suo
+
+# Secrets
+**/firebase_key.json
+**/*serviceAccount*.json
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+**/appsettings*.json
+!**/appsettings.example.json
+**/.env
+**/.env.*
+!**/.env.example
+**/secrets.json
+**/key.properties
+**/*.jks
+**/*.keystore
+
+# General
+**/*.log
+.DS_Store
+Thumbs.db
+
+# Local project summaries
+**/*_Summary.txt
