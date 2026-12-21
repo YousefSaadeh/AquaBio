@@ -21,7 +21,7 @@ The SRS is organized into these sections:
 
 1. [Stakeholders and Actors](SRS/01-stakeholders-and-actors.md) — who is involved and what each actor needs.
 2. [Use Case Catalog](SRS/02-use-case-catalog.md) — the system's main user goals and workflows.
-3. [System Use Case Diagram source](SRS/03-use-case-diagram.puml) — PlantUML source for the use case diagram.
+3. [System Use Case Diagram](SRS/03-use-case-diagram.svg) — rendered one-page diagram; [editable PlantUML source](SRS/03-use-case-diagram.puml).
 4. [Requirements Gathering](SRS/04-requirements-gathering.md) — how requirements were identified, organized, and tracked.
 5. [Functional Requirements](SRS/05-functional-requirements.md) — what the system shall do.
 6. [Non-Functional Requirements](SRS/06-non-functional-requirements.md) — quality, security, performance, and operational expectations.
