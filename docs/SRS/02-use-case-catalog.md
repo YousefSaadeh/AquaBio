@@ -12,6 +12,13 @@ External services that interact with the backend are:
 - **Open-Meteo Weather Service** — supplies the daily forecast used by the automated weather-monitoring process.
 - **Firebase Cloud Messaging (FCM)** — delivers push notifications to registered devices.
 
+
+## 2.1.1 System Use Case Diagram
+
+The diagram below visualizes the 18 use cases in this catalog. The editable PlantUML source is available in [03-use-case-diagram.puml](03-use-case-diagram.puml).
+
+![AquaBio System Use Case Diagram](03-use-case-diagram.svg)
+
 ## 2.2 Actors
 
 | Actor ID | Actor | Description |
@@ -74,6 +81,6 @@ These items must not be presented as implemented functionality in the SRS. They 
 - Background services: `WeatherMonitoringService.cs`, `NotificationService.cs`.
 - Database: Oracle tables `USERS`, `TANKS`, `TANK_STOCKING`, `FISH_SPECIES`, `MAINTENANCE_LOGS`, `INVENTORY`, `LOYALTYVOUCHERS`, and `LOYALTY_POINTS_HISTORY`.
 
-## 2.7 Next SRS activity
+## 2.7 SRS Review Notes
 
-Use this catalog to prepare the System Use Case Diagram. After the diagram is agreed, expand the high-priority use cases into detailed flows and derive the functional and non-functional requirements. Each requirement should be traceable to one or more use cases and should describe observable system behavior.
+The system use case diagram is provided above and its PlantUML source is stored alongside this catalog. The team should verify that the final reviewed actors, use-case IDs, and requirements traceability remain consistent before submission. Each requirement should be traceable to one or more use cases and should describe observable system behavior.
