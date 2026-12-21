@@ -3,7 +3,7 @@ left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "App User" as User
+actor "Authenticated App User" as User
 actor "Cashier Workflow User" as Cashier
 actor "Gemini AI Service" as Gemini
 actor "Open-Meteo Weather Service" as OpenMeteo
@@ -13,34 +13,33 @@ Cashier --|> User
 
 rectangle "AquaBio System" {
   package "Aquarium Management" {
-    usecase "Sign In" as UC01
-    usecase "View Fish Catalog" as UC02
-    usecase "Create Aquarium" as UC03
-    usecase "View Own Aquariums" as UC04
-    usecase "Delete Aquarium" as UC05
-    usecase "Check Fish Compatibility" as UC06
-    usecase "Add Fish to Aquarium" as UC07
-    usecase "Remove Fish from Aquarium" as UC08
-    usecase "Complete Maintenance Task" as UC09
+    usecase "UC-01: Sign In" as UC01
+    usecase "UC-02: View Fish Catalog" as UC02
+    usecase "UC-03: Create Aquarium" as UC03
+    usecase "UC-04: View Own Aquariums" as UC04
+    usecase "UC-05: Delete Aquarium" as UC05
+    usecase "UC-06: Check Fish Compatibility" as UC06
+    usecase "UC-07: Add Fish to Aquarium" as UC07
+    usecase "UC-08: Remove Fish from Aquarium" as UC08
+    usecase "UC-09: Complete Maintenance Task" as UC09
   }
 
   package "AI Fish-Care Assistance" {
-    usecase "Consult AI Doctor" as UC10
+    usecase "UC-10: Ask AI Doctor" as UC10
   }
 
   package "Customer Loyalty" {
-    usecase "View Loyalty Information" as UC11
-    usecase "Generate Customer QR Token" as UC12
-    usecase "Redeem Loyalty Points" as UC13
-    usecase "Use Voucher" as UC14
-    usecase "View Points History" as UC15
-    usecase "Scan Customer QR and
-Record Purchase" as UC16
+    usecase "UC-11: View Loyalty Information" as UC11
+    usecase "UC-12: Generate Customer QR Token" as UC12
+    usecase "UC-13: Record Purchase using Customer QR" as UC13
+    usecase "UC-14: Redeem Loyalty Points" as UC14
+    usecase "UC-15: Use a Voucher" as UC15
+    usecase "UC-16: View Points History" as UC16
   }
 
   package "Automated Monitoring" {
-    usecase "Run Scheduled Weather Monitoring" as UC17
-    usecase "Run Scheduled Maintenance Reminders" as UC18
+    usecase "UC-17: Receive Weather Alerts" as UC17
+    usecase "UC-18: Receive Maintenance Reminders" as UC18
   }
 }
 
@@ -56,11 +55,10 @@ User -- UC09
 User -- UC10
 User -- UC11
 User -- UC12
-User -- UC13
+Cashier -- UC13
 User -- UC14
 User -- UC15
-
-Cashier -- UC16
+User -- UC16
 
 Gemini -- UC10
 OpenMeteo -- UC17
@@ -68,20 +66,17 @@ FCM -- UC17
 FCM -- UC18
 
 note right of Cashier
-  Cashier is a business-workflow
-  specialization of App User.
-  The current implementation does
-  not enforce a separate cashier role.
+  A cashier is a business-workflow
+  persona, not a separately enforced
+  authorization role in the current code.
 end note
 
 note bottom of UC17
-  Scheduled by the backend
-  background service.
+  Triggered by the backend background service.
 end note
 
 note bottom of UC18
-  Scheduled by the backend
-  background service.
+  Triggered by the backend background service.
 end note
 
 @enduml
