@@ -1,12 +1,25 @@
 # AquaBio — Software Development Plan (SDP)
 
-**Document status:** Initial project plan for the Software Development and Documentation course. The plan is aligned with the course's 15-week structure. Calendar dates, named team assignments, and stakeholder approvals must be inserted or confirmed using the official course timetable and the registered project group.
+**Document status:** Project plan baseline for the Software Development and Documentation course. The plan is aligned with the course's 15-week structure. The two-student roster and proposed responsibility split are recorded below; the business representative and exact calendar dates remain subject to confirmation.
 
 ## 1. Purpose
 
 This Software Development Plan (SDP) defines the development approach, work structure, schedule, responsibilities, monitoring activities, and control procedures for AquaBio.
 
 AquaBio is an existing application composed of a Flutter mobile client, an ASP.NET Core Web API, an Oracle database, and integrations with Firebase Cloud Messaging, Gemini, and Open-Meteo. The planned work is therefore focused on **understanding, documenting, verifying, hardening, and demonstrating the existing solution**, together with completing or correcting agreed gaps. The plan does not assume that every capability found in the source code is already complete or approved as a business requirement.
+
+### 1.1 Registered Student Team and Responsibility Allocation
+
+The AquaBio student team consists of the following two members:
+
+| Student | University ID | Planned project responsibilities |
+|---|---:|---|
+| **Yousef Roshdy Yousef Yousef** | **202310741** | Scrum Master / Project Coordinator; coordinate the backlog, sprint planning, schedule, and GitHub/Trello tracking; lead requirements analysis and backend/API/database/security documentation and verification. |
+| **Fayiz Mohammad Fayiz Al Shawaheen** | **202310742** | Developer and QA / Documentation Coordinator; lead Flutter UI and workflow review, UI mockups, test-case preparation and execution records, integration verification, and user-facing documentation. |
+
+Both students share responsibility for application integration, code and document reviews, defect resolution, test execution, and the final demonstration. Because the team has two members, the roles are working allocations rather than separate full-time positions; either member may support the other's work.
+
+**External business representation:** The Product Owner / business-representative role is not assigned to either student. The team must identify and consult an appropriate aquarium-owner or store representative to validate business rules such as fish compatibility, loyalty thresholds, cashier access, and voucher policies. Until then, those rules remain provisional.
 
 ## 2. Project objectives
 
@@ -76,13 +89,13 @@ A sequential Waterfall approach would make changes discovered during implementat
 
 | Role | Responsibility in AquaBio |
 |---|---|
-| Product Owner / Business Representative | Represents the needs of aquarium owners and store operations; confirms business policies, priorities, and acceptance of business workflows. The actual representative must be identified by the student group. |
-| Scrum Master / Project Coordinator | Maintains the Scrum process, facilitates planning and reviews, removes blockers, and monitors the schedule. Assigned to a student team member. |
-| Developers | Analyze, design, implement, integrate, test, and document the mobile application, API, database, and integrations. Assigned among the registered student group. |
-| QA / Documentation responsibility | Prepares test cases, records test results, maintains traceability, and reviews the quality of project documents. This responsibility may be shared among student team members. |
+| Product Owner / Business Representative | External aquarium-owner or store representative who validates business rules and priorities. No external representative has been named yet; neither student is presented as that stakeholder. |
+| Scrum Master / Project Coordinator | **Yousef Roshdy Yousef Yousef (202310741)** — coordinates planning, backlog priorities, reviews, schedule, and project tracking. |
+| Developers | **Yousef Roshdy Yousef Yousef (202310741)** and **Fayiz Mohammad Fayiz Al Shawaheen (202310742)** — jointly analyze, design, implement, integrate, and maintain the mobile application, API, database, and integrations. |
+| QA / Documentation responsibility | **Fayiz Mohammad Fayiz Al Shawaheen (202310742)** coordinates test-case preparation, test records, traceability, and document-quality review, with both students sharing review and execution. |
 | Course Instructor | Provides academic guidance and evaluates the submitted deliverables; does not act as the Product Owner for store business decisions. |
 
-The course group must assign real names to the student responsibilities. Role descriptions above do not imply that unconfirmed team members or stakeholders have already been appointed.
+The two registered student members and their planned responsibilities are listed in Section 1.1. Both students remain jointly accountable for understanding and defending every submitted deliverable.
 
 ### 4.4 Sprint structure and ceremonies
 
@@ -319,4 +332,4 @@ The course project description explicitly warns against submitting copied materi
 
 ---
 
-**Approval note:** This SDP is a working baseline. The registered student-team roster, the business representative, the exact calendar dates, and the Week 14/15 presentation deadline must be confirmed before the document is treated as final.
+**Approval note:** The two-student roster and proposed task allocation are now recorded. The team should verify the formal names and university IDs against the current university records before submission. The external business representative, exact calendar dates, and the Week 14/15 presentation deadline still require confirmation.
