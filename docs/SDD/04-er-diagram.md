@@ -1,17 +1,12 @@
 # Entity–Relationship Diagram — AquaBio
 
-**Document:** System Design Description (SDD)  
-**Status:** Working draft — based on the Oracle Database schema inspected for AquaBio  
-**Database:** Oracle Database 21c XE  
-**Scope:** The nine application tables and their primary/foreign-key relationships
+**Document:** Software Design Description (SDD) · **Database:** Oracle Database 21c XE
 
 ## 1. Purpose
 
-This document describes the persistent data structure of AquaBio. It identifies the database entities, their key attributes, unique constraints, and the relationships enforced by foreign keys.
+This ER diagram describes the nine application tables and their primary/foreign-key relationships. It is complementary to the code-level Class Diagram.
 
-This is a database-level ER diagram. It complements the code-level Class Diagram in `03-class-diagram.md`; it does not replace it.
-
-## 2. ER Diagram
+## 2. ER diagram
 
 ```mermaid
 erDiagram
@@ -119,92 +114,43 @@ erDiagram
     }
 ```
 
-**Type notation:** `number`, `text`, `decimal`, `date`, and `flag` are logical display categories used to keep the diagram readable. They are not a substitute for the exact Oracle column definitions, lengths, or numeric precision.
+Logical type labels in the diagram (number, text, decimal, date, and flag) are for readability; use the Oracle data dictionary for exact column types, lengths, and precision.
 
-## 3. Entity Descriptions
+## 3. Entity summary
 
 | Entity | Purpose | Primary key |
 |---|---|---|
-| `USERS` | Stores user identity, contact details, password hash, loyalty balances, stamps, and notification device token. | `USER_ID` |
-| `FISH_SPECIES` | Stores fish catalog information and biological requirements such as space, aggression, and temperature limits. | `SPECIES_ID` |
-| `TANKS` | Stores aquariums owned by users, their dimensions, calculated volume, water type, and current weather alert. | `TANK_ID` |
-| `TANK_STOCKING` | Associates fish species with aquariums and records the quantity and date added. | `STOCK_ID` |
-| `INVENTORY` | Stores products or store items, their categories, available quantities, prices, and optional fish-species association. | `ITEM_ID` |
-| `MAINTENANCE_LOGS` | Stores maintenance tasks and due/completion status for an aquarium. | `LOG_ID` |
-| `LOYALTYVOUCHERS` | Stores loyalty discount vouchers associated with a user through the user's phone number. | `VOUCHER_ID` |
-| `LOYALTY_POINTS_HISTORY` | Stores loyalty point transactions, the customer, optional seller reference, invoice amount, points change, and resulting balance. | `HISTORY_ID` |
-| `PROMOTIONS` | Stores promotional codes, discount percentage, validity dates, status, and an optional target inventory item. | `PROMO_ID` |
+| USERS | Accounts, contact details, password hash, loyalty balances, FCM token | USER_ID |
+| FISH_SPECIES | Species names and biological requirements | SPECIES_ID |
+| TANKS | User-owned aquariums, dimensions, volume, water type, alert | TANK_ID |
+| TANK_STOCKING | Species quantity and date recorded for a tank | STOCK_ID |
+| INVENTORY | Store items, category, stock, price, optional species | ITEM_ID |
+| MAINTENANCE_LOGS | Tank maintenance tasks, due date, completion status | LOG_ID |
+| LOYALTYVOUCHERS | Issued vouchers and use/expiry status | VOUCHER_ID |
+| LOYALTY_POINTS_HISTORY | Customer/seller references and loyalty transactions | HISTORY_ID |
+| PROMOTIONS | Promotional codes, discount, dates, optional target item | PROMO_ID |
 
-## 4. Relationship Details
+## 4. Main relationships
 
-| Parent entity | Child entity | Foreign-key relationship | Meaning |
-|---|---|---|---|
-| `USERS` | `TANKS` | `TANKS.USER_ID → USERS.USER_ID` | A user can own multiple aquariums; each aquarium references one user. |
-| `TANKS` | `TANK_STOCKING` | `TANK_STOCKING.TANK_ID → TANKS.TANK_ID` | An aquarium can have multiple stocking entries. |
-| `FISH_SPECIES` | `TANK_STOCKING` | `TANK_STOCKING.SPECIES_ID → FISH_SPECIES.SPECIES_ID` | Each stocking entry identifies one fish species; a species can appear in many stocking entries. |
-| `FISH_SPECIES` | `INVENTORY` | `INVENTORY.SPECIES_ID → FISH_SPECIES.SPECIES_ID` | An inventory item may optionally reference a fish species. |
-| `TANKS` | `MAINTENANCE_LOGS` | `MAINTENANCE_LOGS.TANK_ID → TANKS.TANK_ID` | An aquarium can have multiple maintenance records. |
-| `USERS` | `LOYALTYVOUCHERS` | `LOYALTYVOUCHERS.PHONE_NUMBER → USERS.PHONE_NUMBER` | Vouchers are associated with a user by the user's unique phone number. |
-| `USERS` | `LOYALTY_POINTS_HISTORY` | `LOYALTY_POINTS_HISTORY.USER_ID → USERS.USER_ID` | Each loyalty history record belongs to a customer. |
-| `USERS` | `LOYALTY_POINTS_HISTORY` | `LOYALTY_POINTS_HISTORY.SELLER_USER_ID → USERS.USER_ID` | A history record may also reference a seller user; this foreign key is nullable. |
-| `INVENTORY` | `PROMOTIONS` | `PROMOTIONS.TARGET_ITEM_ID → INVENTORY.ITEM_ID` | A promotion may optionally target an inventory item. |
+- USERS 1-to-many TANKS; TANKS 1-to-many TANK_STOCKING and MAINTENANCE_LOGS.
+- FISH_SPECIES 1-to-many TANK_STOCKING; INVENTORY may optionally reference FISH_SPECIES.
+- USERS 1-to-many LOYALTYVOUCHERS and LOYALTY_POINTS_HISTORY.
+- LOYALTY_POINTS_HISTORY has a required customer USER_ID and an optional seller SELLER_USER_ID, both referencing USERS.
+- INVENTORY may optionally be referenced by PROMOTIONS.
 
-## 5. Key and Referential Constraints
+## 5. Keys and constraints
 
-### 5.1 Primary and Unique Keys
+- Each of the nine tables has a primary key; the inspected primary keys are identity-generated.
+- USERS.PHONE_NUMBER is unique and is referenced by LOYALTYVOUCHERS.PHONE_NUMBER.
+- LOYALTY_POINTS_HISTORY.TOKEN_JTI and PROMOTIONS.PROMO_CODE are unique.
+- Nullable foreign keys: INVENTORY.SPECIES_ID, LOYALTY_POINTS_HISTORY.SELLER_USER_ID, and PROMOTIONS.TARGET_ITEM_ID.
+- Observed delete actions: TANKS.USER_ID, TANK_STOCKING.TANK_ID, MAINTENANCE_LOGS.TANK_ID, and LOYALTY_POINTS_HISTORY.USER_ID use ON DELETE CASCADE; LOYALTY_POINTS_HISTORY.SELLER_USER_ID uses ON DELETE SET NULL. No other cascade behavior is asserted.
 
-- Each of the nine tables has its own primary key.
-- `USERS.PHONE_NUMBER` has a unique constraint. It is also referenced by `LOYALTYVOUCHERS.PHONE_NUMBER`.
-- `LOYALTY_POINTS_HISTORY.TOKEN_JTI` has a unique constraint.
-- `PROMOTIONS.PROMO_CODE` has a unique constraint.
-- The inspected tables use identity-generated primary key values (`GENERATED BY DEFAULT AS IDENTITY`).
+## 6. Modeling notes
 
-### 5.2 Optional Foreign Keys
+1. TANK_STOCKING is an associative entity between TANKS and FISH_SPECIES; it stores quantity and date as attributes of that relationship.
+2. Vouchers reference the user's unique phone number, not USER_ID. This reflects the inspected schema and must not be silently changed in the diagram.
+3. The customer and seller references in loyalty history point to the same USERS table; this does not prove cashier role-based authorization.
+4. INVENTORY.SPECIES_ID is optional, so inventory may include non-fish products. PROMOTIONS being present in the schema does not prove a complete promotion UI/API workflow.
 
-The following foreign-key columns are nullable:
-- `INVENTORY.SPECIES_ID`: an inventory item does not have to represent a fish species.
-- `LOYALTY_POINTS_HISTORY.SELLER_USER_ID`: a points transaction may have no seller user reference.
-- `PROMOTIONS.TARGET_ITEM_ID`: a promotion may exist without targeting one specific inventory item.
-
-### 5.3 Observed Delete Behavior
-
-The inspected foreign-key definitions include the following delete actions:
-
-| Foreign key | Delete behavior |
-|---|---|
-| `TANKS.USER_ID` | `ON DELETE CASCADE` |
-| `TANK_STOCKING.TANK_ID` | `ON DELETE CASCADE` |
-| `MAINTENANCE_LOGS.TANK_ID` | `ON DELETE CASCADE` |
-| `LOYALTY_POINTS_HISTORY.USER_ID` | `ON DELETE CASCADE` |
-| `LOYALTY_POINTS_HISTORY.SELLER_USER_ID` | `ON DELETE SET NULL` |
-
-No cascade behavior is asserted here for the remaining foreign keys.
-
-## 6. Important Modeling Observations
-
-1. **Stocking is an associative entity.** `TANK_STOCKING` connects `TANKS` with `FISH_SPECIES` and stores relationship-specific attributes such as quantity and added date. This supports a many-to-many business relationship between tanks and species through individual stocking records.
-2. **Voucher ownership uses a unique alternate key.** `LOYALTYVOUCHERS` references `USERS.PHONE_NUMBER`, rather than `USERS.USER_ID`. This is a real schema decision and should be represented accurately in the ER diagram.
-3. **Customer and seller are two references to the same entity.** `LOYALTY_POINTS_HISTORY` refers to `USERS` through two different foreign keys: the required customer `USER_ID` and optional `SELLER_USER_ID`. The latter is a relationship role, not proof that role-based authorization exists in the API.
-4. **Inventory can include non-fish items.** The optional `SPECIES_ID` allows inventory records for equipment, food, medicine, plants, or other store items that do not correspond to a fish species.
-5. **Promotions are present in the schema.** The existence of `PROMOTIONS` and its keys documents the database structure; it does not, by itself, prove that a complete promotion workflow is exposed by the current application.
-
-## 7. Class Diagram vs. ER Diagram
-
-The Class Diagram describes classes instantiated and used by the Flutter and ASP.NET Core code, such as `AuthProvider`, `AquaBioController`, and `TankDetailDto`.
-
-This ER Diagram describes data stored persistently in Oracle, such as `USERS`, `TANKS`, `TANK_STOCKING`, and `LOYALTY_POINTS_HISTORY`.
-
-The two diagrams are complementary: DTO composition in the API is not the same as a foreign-key relationship in the database.
-
-## 8. Validation Checklist Before Submission
-
-- [ ] Compare the entity and column names with the current Oracle data dictionary.
-- [ ] Confirm the exact Oracle SQL data type, length, and precision for every column if the lecturer requires a physical schema diagram.
-- [ ] Confirm nullable constraints and unique constraints in SQL Developer.
-- [ ] Confirm all nine foreign keys and their delete rules.
-- [ ] Ensure the submitted ER diagram uses the same relationship names and cardinalities as this document.
-- [ ] Be ready to explain why `TANK_STOCKING` is an associative entity and why vouchers reference the phone number.
-
----
-
-**Academic integrity note:** This is a schema-based working draft. The student team should validate the final diagram in Oracle SQL Developer and be able to explain each key and relationship before submission.
+**Validation before submission:** Compare table/column names, nullability, unique constraints, foreign keys, and delete actions with the current Oracle data dictionary. Exact physical types should be added only when confirmed in SQL Developer.
