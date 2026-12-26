@@ -41,7 +41,7 @@ The following activities form the initial elicitation process:
 3. **Data and business-rule review:** inspect Oracle tables, keys, constraints, stored procedures, triggers, and representative records to understand what information is stored and which rules are enforced.
 4. **External-interface review:** inspect how Gemini, Open-Meteo, and Firebase Cloud Messaging are called and what information passes between AquaBio and those services.
 5. **Use-case modeling:** group the findings by actor goal and record the main success outcome. The initial Use Case Catalog is maintained separately in `docs/SRS/02-use-case-catalog.md`.
-6. **Stakeholder validation:** review the drafted use cases and business rules with representative customers and store personnel. This activity is pending and must be completed before the requirements baseline is approved.
+5. **Stakeholder validation:** review the drafted use cases and business rules with representative customers and store personnel. This activity is pending and must be completed before the requirements baseline is approved.
 
 No interview, survey, or formal observation session is claimed as completed at this stage. If access to representative users is available, their feedback will be recorded as dated decisions or changes to the relevant requirements.
 
