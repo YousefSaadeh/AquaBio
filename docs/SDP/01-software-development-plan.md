@@ -305,6 +305,8 @@ The Scrum Master / Project Coordinator will review the following indicators:
 
 The use of a tool in this table describes the project plan. A planned GitHub Actions workflow, for example, is not considered implemented until a workflow file exists and a successful run is recorded.
 
+**GitHub contribution rule:** Each student must use their own GitHub account for their commits and contributions to the project deliverables, as required by the course brief. The repository owner must grant the second student the appropriate collaborator access for direct contributions. Account credentials must never be shared.
+
 ## 10. Reporting and communication
 
 - The team will use Trello as the single source of truth for task status and blockers.
