@@ -2,6 +2,13 @@
 
 AquaBio is an integrated aquarium-management and customer-loyalty application built with a Flutter client, an ASP.NET Core Web API, and an Oracle database.
 
+## Student Team
+
+| Student Name | University ID |
+|---|---:|
+| Yousef Roshdy Yousef Yousef | 202310741 |
+| Fayiz Mohammad Fayiz Al Shawaheen | 202310742 |
+
 ## Part 2 — Project Plan Submission
 
 **Start here:** [Part 2 Submission Guide](docs/PHASE-2-SUBMISSION.md)
