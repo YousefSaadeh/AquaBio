@@ -1,83 +1,69 @@
-# AquaBio — Part 2 Submission Guide
+# AquaBio — Part 2 Submission
 
 **Course:** Software Development and Documentation  
-**Project milestone:** Part 2 — Project Plan  
-**Due:** Week 7 (according to the course project description)  
-**Required deliverables:** SDP, SRS, SDD, and STP
+**Milestone:** Part 2 — Project Plan (Week 7)  
+**Required documents:** SDP, SRS, SDD, and STP
 
-This page is the entry point for the four Part 2 documents in the AquaBio repository. It is a navigation page, not an additional fifth deliverable.
+This page is the navigation index for the four required documents.
 
-## Student Team
+## Student team
 
-| Student Name | University ID |
+| Student | University ID |
 |---|---:|
 | Yousef Roshdy Yousef Yousef | 202310741 |
 | Fayiz Mohammad Fayiz Al Shawaheen | 202310742 |
 
-## 1. The Four Documents to Submit
+## 1. Required documents
 
-### 1. Software Development Plan (SDP)
+### Software Development Plan (SDP)
+[Open SDP](SDP/01-software-development-plan.md)
 
-[Open the Software Development Plan](SDP/01-software-development-plan.md)
+Methodology, team responsibilities, scope, WBS, schedule/Gantt, monitoring, risks, and milestones.
 
-Explains how the team plans and controls the project: the selected Scrum approach, roles, backlog, WBS, Gantt schedule, monitoring, risks, and milestones.
+### Software Requirements Specification (SRS)
+- [Stakeholders and Actors](SRS/01-stakeholders-and-actors.md)
+- [Use Case Catalog](SRS/02-use-case-catalog.md)
+- [System Use Case Diagram](SRS/03-use-case-diagram.svg) · [PlantUML source](SRS/03-use-case-diagram.puml)
+- [Requirements Gathering](SRS/04-requirements-gathering.md)
+- [Functional Requirements (FR-01–FR-36)](SRS/05-functional-requirements.md)
+- [Non-Functional Requirements (NFR-01–NFR-23)](SRS/06-non-functional-requirements.md)
 
-### 2. Software Requirements Specification (SRS)
+### Software Design Description (SDD)
+- [System Architecture](SDD/01-system-architecture.md)
+- [UI Mockups](SDD/02-ui-mockups.md) · [Mockup assets](SDD/assets/)
+- [Class Diagram](SDD/03-class-diagram.md)
+- [Entity–Relationship Diagram](SDD/04-er-diagram.md)
 
-The SRS is organized into these sections:
+### Software Test Plan (STP)
+[Open STP](STP/01-software-test-plan.md)
 
-1. [Stakeholders and Actors](SRS/01-stakeholders-and-actors.md) — who is involved and what each actor needs.
-2. [Use Case Catalog](SRS/02-use-case-catalog.md) — the system's main user goals and workflows.
-3. [System Use Case Diagram](SRS/03-use-case-diagram.svg) — rendered one-page diagram; [editable PlantUML source](SRS/03-use-case-diagram.puml).
-4. [Requirements Gathering](SRS/04-requirements-gathering.md) — how requirements were identified, organized, and tracked.
-5. [Functional Requirements](SRS/05-functional-requirements.md) — what the system shall do.
-6. [Non-Functional Requirements](SRS/06-non-functional-requirements.md) — quality, security, performance, and operational expectations.
+Testing scope, environment, entry/exit criteria, 59 planned test cases, known blockers, defect handling, and traceability.
 
-### 3. Software Design Description (SDD)
+## 2. How the documents fit together
 
-1. [System Architecture](SDD/01-system-architecture.md) — how Flutter, the API, Oracle, and external services fit together.
-2. [UI Mockups](SDD/02-ui-mockups.md) — the main application screens and workflows. The SVG mockup files are in [SDD/assets](SDD/assets/).
-3. [Class Diagram](SDD/03-class-diagram.md) — important Flutter and ASP.NET Core classes and their dependencies.
-4. [ER Diagram](SDD/04-er-diagram.md) — the Oracle entities, keys, and relationships.
+| Document | Main question answered |
+|---|---|
+| SDP | How will the team plan and manage the work? |
+| SRS | What should the system do, and what quality conditions apply? |
+| SDD | How is the system structured and designed? |
+| STP | How will the requirements be verified? |
 
-### 4. Software Test Plan (STP)
+AquaBio uses a Flutter client, ASP.NET Core Web API, Oracle Database, and integrations with Gemini AI, Open-Meteo, and Firebase Cloud Messaging.
 
-[Open the Software Test Plan](STP/01-software-test-plan.md)
+## 3. Submission checks
 
-Explains the testing approach, test environment, test data, entry/exit criteria, test cases, defect handling, and requirement traceability.
+- Open the four documents and confirm the diagrams and relative links render correctly.
+- Both students must review and understand the material and make genuine contributions using their own GitHub accounts; do not share credentials.
+- Confirm the final business rules and role permissions with the team or an appropriate store/aquarium representative.
+- Check the instructor's latest timetable and any additional format/submission instructions.
+- Do not report planned tests as passed or proposed targets as measured results.
 
-**Important:** The STP is a plan. Its test cases must not be described as Passed until they have actually been executed and the results recorded.
+## 4. Known limitations to disclose
 
-## 2. Simple Explanation for the Discussion
+- No customer, cashier, or store-owner interviews/surveys have been conducted; business validation is pending.
+- UI mockups are illustrative wireframes, not screenshots of the running application.
+- The 3-second p95 performance objective at 10 concurrent users is proposed and has not been measured.
+- The 59 STP cases are planned; no execution results are claimed.
+- Ownership checks are needed for fish evaluation/stocking, stocked-fish removal, and voucher use. A separate cashier role, inventory navigation/access, and production security configuration also require confirmation or improvement.
 
-Use these four questions to explain the documents:
-
-- **SDP:** How will we organize and manage the project?
-- **SRS:** What should AquaBio do, and what are its requirements?
-- **SDD:** How is AquaBio structured and designed?
-- **STP:** How will we check that AquaBio works correctly?
-
-A simple summary of the project is: AquaBio has a Flutter client, an ASP.NET Core Web API, an Oracle database, and integrations for AI assistance, weather information, and push notifications.
-
-
-## 3. Final Submission Checklist
-
-- Confirm that the registered group has **2–3 students** and add the actual student names and assigned responsibilities to the project plan.
-- Make sure each group member uses their own GitHub account and has genuine contributions to the project deliverables, as required by the course description.
-- The repository is currently **public**, so the instructor can open the repository link without a collaborator invitation.
-- Open all four documents on GitHub and check that the diagrams and relative links display correctly.
-- Review the project scope, roles, and business rules with the team. Do not describe pending stakeholder decisions as approved facts.
-- Read and verify every document, then adapt the wording to reflect the team's own work and understanding. Every member should be able to explain the submitted material individually.
-- The course description does not specify a required Word/PDF format or a submission-platform URL. Follow any additional format or submission instructions announced by the instructor.
-
-## 4. Document Status and Known Limitations
-
-The documents are prepared from the current repository, API behavior, and Oracle database structure. The following limitations are deliberately recorded and must remain clear during the discussion:
-
-- **Requirements gathering:** no customer, cashier, or store-owner interviews or surveys have been conducted yet. Stakeholder validation is pending.
-- **UI mockups:** the SVGs are illustrative wireframes, not screenshots of the running application.
-- **Performance:** the 3-second p95 target at 10 concurrent users is proposed; it has not been measured.
-- **Testing:** the STP contains planned test cases. They have not been executed, so they must not be reported as Passed.
-- **Security and authorization:** tank-ownership checks for fish evaluation/addition, stock-removal ownership, voucher ownership, and the intended cashier role need implementation or confirmation before those workflows can be described as fully secured.
-
-These limitations do not replace the required documents; they identify what is known, what is proposed, and what still needs verification.
+The documents are source-based project deliverables. The team must verify them against the current implementation and follow the course's academic-integrity rules.
