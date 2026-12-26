@@ -1,52 +1,45 @@
-# AquaBio — SRS Working Notes
-## 1. Stakeholders and Actors
+# AquaBio — Stakeholders and Actors
 
-**Status:** Initial analysis based on the current repository. This is a working baseline for review, not a final submission-ready SRS.
+## 1. System context
 
-### 1.1 System context
+AquaBio is a mobile application supported by an ASP.NET Core Web API and an Oracle database. It combines aquarium and fish-care workflows with store inventory and customer-loyalty functions.
 
-AquaBio is a mobile application supported by an ASP.NET Core Web API and an Oracle database. Its current functionality combines aquarium management and fish-care support with store inventory and customer-loyalty workflows.
+## 2. Stakeholders
 
-### 1.2 Stakeholders
-
-| Stakeholder | Interest / concern |
+| Stakeholder | Interest |
 |---|---|
-| Aquarium owner / customer | Manage personal aquariums, monitor stocking and maintenance, receive relevant alerts, and use fish-care assistance. |
-| Store owner / manager | Maintain product information and stock, and operate customer-loyalty services. |
-| Store cashier | Record eligible purchases by scanning a customer's QR token and entering the invoice amount. |
-| Development and maintenance team | Maintain the mobile application, API, database integration, and external-service integrations. |
+| Aquarium owner/customer | Manage personal aquariums, fish, maintenance, alerts, fish-care assistance, and loyalty rewards |
+| Store owner/manager | Manage store items, stock, and loyalty operations |
+| Cashier | Scan customer QR tokens and record eligible purchases |
+| Development/maintenance team | Maintain the mobile app, API, database, integrations, and documentation |
+| Course instructor | Evaluate the project deliverables and demonstration |
 
-### 1.3 Actors for the use-case model
+A store or aquarium representative has not yet been identified for business-rule approval. The instructor is an academic evaluator, not the Product Owner for store policies.
 
-| Actor | Type | Main interactions |
+## 3. Actors in the use-case model
+
+| Actor ID | Actor | Interaction |
 |---|---|---|
-| Authenticated App User | Human | Sign in and use the aquarium-management, fish-care, customer QR, and loyalty features. |
-| Cashier Workflow User | Human business persona | Scan a customer's QR token and submit invoice information to award loyalty points. This is a workflow persona, not a separately enforced security role in the reviewed implementation. |
-| Gemini AI Service | External system | Receive a question and optional image through the API and return an AI-generated response. |
-| Open-Meteo Weather Service | External system | Provide forecast data used by the backend weather-monitoring process. |
-| Firebase Cloud Messaging (FCM) | External system | Deliver push notifications to registered devices. |
+| A-01 | Authenticated App User | Signs in and uses aquarium, fish-care, QR, and loyalty workflows |
+| A-02 | Cashier Workflow User | Scans a customer QR token and submits an invoice |
+| A-03 | Gemini AI Service | Processes a fish-care question and optional image |
+| A-04 | Open-Meteo Weather Service | Supplies forecast temperatures to background monitoring |
+| A-05 | Firebase Cloud Messaging | Delivers push notifications to registered devices |
 
-### 1.4 System-boundary and evidence notes
+The cashier is modeled as a business workflow persona. The reviewed authentication code does not establish a separate cashier security role; role-based access must not be claimed as implemented.
 
-- The Flutter application, ASP.NET Core API, and Oracle database are internal parts of the AquaBio solution. Oracle Database is therefore not modeled as an external actor.
-- Gemini, Open-Meteo, and FCM are external services used by backend components.
-- The customer and cashier are separate business workflows. However, the reviewed authentication and authorization code does not establish separate Customer and Cashier roles. The SRS must not claim that role-based access control is currently enforced.
-- The seller-inventory screen and inventory API endpoints exist in source, but the reviewed dashboard navigation does not expose that screen. Treat its end-to-end availability as requiring verification.
-- The backend exposes a registration endpoint, but a user-facing registration flow in the reviewed Flutter journey has not been verified.
-- No dedicated administrator actor or administrator workflow has been established from the reviewed source. Do not add one to the use-case diagram without further evidence.
+## 4. System boundary and evidence
 
-### 1.5 Repository evidence reviewed
+The Flutter client, ASP.NET Core API, and Oracle database are internal AquaBio components. Gemini, Open-Meteo, and FCM are external services. No administrator actor or workflow is included because one was not verified in the reviewed source.
 
-- Flutter screens: `login_screen.dart`, `dashboard_screen.dart`, `tanks_screen.dart`, `customer_qr_screen.dart`, `seller_scanner_screen.dart`, `seller_inventory_screen.dart`, and `ai_doctor_screen.dart`.
-- Backend controllers: `AuthController.cs`, `AquaBioController.cs`, `VoucherController.cs`, `AiDoctorController.cs`, and `NotificationController.cs`.
-- Background integration: `WeatherMonitoringService.cs`.
-- Authentication setup: `Program.cs`.
+The analysis reviewed the login, dashboard, aquarium, customer QR, cashier scanner, inventory, and AI Doctor screens; the authentication, aquarium, voucher, and AI API controllers; and the weather/notification services.
 
-### 1.6 Open verification items
+## 5. Items requiring confirmation
 
-1. Confirm whether customer and cashier accounts are intended to be different account types, or whether one account may perform both workflows.
-2. Confirm whether seller inventory management should be accessible from the main Flutter navigation.
-3. Confirm whether registration is intentionally API-only or whether a Flutter registration screen is planned.
-4. Confirm whether administrators or store managers have additional workflows not represented in the reviewed source.
+- Whether cashier and customer accounts require distinct roles.
+- Whether inventory management should be exposed from the main dashboard and restricted to store operators.
+- Whether registration should have a Flutter screen in this release.
+- Whether the fish-compatibility and loyalty rules reflect approved business policy.
+- Whether additional manager/administrator functions are required.
 
-These items must be resolved before finalizing actor permissions and the system use-case diagram.
+These items are reflected as limitations in the requirements and test plan until validated.
