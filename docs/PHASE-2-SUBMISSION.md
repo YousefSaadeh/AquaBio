@@ -7,6 +7,13 @@
 
 This page is the entry point for the four Part 2 documents in the AquaBio repository. It is a navigation page, not an additional fifth deliverable.
 
+## Student Team
+
+| Student Name | University ID |
+|---|---:|
+| Yousef Roshdy Yousef Yousef | 202310741 |
+| Fayiz Mohammad Fayiz Al Shawaheen | 202310742 |
+
 ## 1. The Four Documents to Submit
 
 ### 1. Software Development Plan (SDP)
