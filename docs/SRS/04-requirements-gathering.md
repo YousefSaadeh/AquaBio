@@ -1,107 +1,69 @@
-# AquaBio — SRS Working Draft
-## 3. Requirements Gathering
+# AquaBio — Requirements Gathering
 
-**Document status:** Working draft. The findings below are based on the existing repository and the local Oracle database structure reviewed during analysis. Direct interviews or questionnaires with customers, cashiers, or the store owner have not yet been conducted. Items needing stakeholder confirmation are explicitly marked.
+**Status:** Initial analysis based on the current Flutter/API source, Oracle schema, and course brief. No customer, cashier, or store-owner interview or survey has been conducted. Stakeholder validation is still required.
 
-## 3.1 Purpose and approach
+## 1. Purpose and method
 
-The purpose of requirements gathering is to identify what AquaBio must do, who will use it, and the conditions under which it must operate. The process establishes a consistent basis for the Software Requirements Specification (SRS), system design, and test planning.
+AquaBio is an existing application, so requirements were first identified through **use-case-driven analysis** of the current system. This approach groups functions by the goal of the person or external service interacting with the application.
 
-AquaBio is an existing solution rather than a new system being designed from an empty starting point. Therefore, the initial elicitation approach is **use-case-driven requirements analysis supported by document and implementation review**. This approach was selected because the current application contains several related user workflows—aquarium management, fish-care assistance, store operations, and customer loyalty—and each workflow can be described through an actor pursuing a measurable goal.
+The analysis uses three complementary representations:
+- **Use cases** describe actor goals and the main system outcome.
+- **“The system shall” statements** express individual, testable functional and non-functional requirements.
+- **User stories** provide concise backlog items and acceptance criteria for team planning.
 
-Traditional requirement statements using the “The system shall…” format will be used when the functional and non-functional requirements are written. User stories will be used as a supporting format in the project backlog to make work items understandable and manageable. These formats complement each other; they are not competing descriptions of the system.
+## 2. Stakeholders and information sources
 
-## 3.2 Stakeholders and sources of information
-
-The initial stakeholder groups are:
-- **Aquarium owners / customers:** need to manage aquariums, check fish compatibility, monitor maintenance, receive relevant alerts, and use loyalty services.
-- **Store owner / manager:** needs visibility and control over store products, stock, and customer-loyalty operations.
-- **Cashier:** needs to identify a customer through a QR token and record an eligible invoice so that loyalty points can be awarded.
-- **Development and maintenance team:** needs clear, testable requirements and traceable technical decisions.
-
-The initial requirements baseline was derived from the following sources:
-
-| Source | Information obtained | Use in requirements analysis |
-|---|---|---|
-| Flutter mobile source code and screens | User-visible journeys for login, dashboard, aquariums, AI Doctor, customer QR, cashier scanner, and inventory screen | Identify user goals, input fields, displayed information, and navigation paths |
-| ASP.NET Core API controllers | HTTP operations, validation, authentication attributes, and backend responses | Verify which operations are implemented and identify system rules and limitations |
-| Oracle schema, constraints, relationships, and sample records | Entities, data ownership, relationships, defaults, and stored data | Identify information the system maintains and data-integrity conditions |
-| Database procedure and trigger definitions | Tank creation and fish-compatibility rules | Understand business rules implemented in the database |
-| External-service integration code | Gemini, Open-Meteo, and Firebase Cloud Messaging interactions | Identify system interfaces and automated external dependencies |
-| Course project description | Required Part 2 deliverables and assessment criteria | Ensure the SRS and related documents satisfy the assignment |
-
-The repository and database are evidence of the current implementation. They do not, by themselves, prove that every implemented behavior is the desired business policy. For that reason, business rules such as loyalty thresholds, voucher validity, fish compatibility limits, and maintenance scheduling must be confirmed with the relevant stakeholder before being treated as final business requirements.
-
-## 3.3 Elicitation activities
-
-The following activities form the initial elicitation process:
-
-1. **Application workflow review:** inspect the Flutter screens and trace the available user actions. This identifies the user-facing functions and their inputs and outputs.
-2. **API contract review:** inspect controller routes, HTTP methods, request models, response behavior, and authorization attributes. This distinguishes an implemented backend endpoint from a complete mobile user journey.
-3. **Data and business-rule review:** inspect Oracle tables, keys, constraints, stored procedures, triggers, and representative records to understand what information is stored and which rules are enforced.
-4. **External-interface review:** inspect how Gemini, Open-Meteo, and Firebase Cloud Messaging are called and what information passes between AquaBio and those services.
-5. **Use-case modeling:** group the findings by actor goal and record the main success outcome. The initial Use Case Catalog is maintained separately in `docs/SRS/02-use-case-catalog.md`.
-5. **Stakeholder validation:** review the drafted use cases and business rules with representative customers and store personnel. This activity is pending and must be completed before the requirements baseline is approved.
-
-No interview, survey, or formal observation session is claimed as completed at this stage. If access to representative users is available, their feedback will be recorded as dated decisions or changes to the relevant requirements.
-
-## 3.4 Requirements representation and prioritization
-
-AquaBio will use a **hybrid representation**:
-
-- **Use cases** describe an actor's goal, preconditions, main flow, alternate flows, and postconditions. They are the primary method for organizing the SRS because the system is workflow-oriented.
-- **Traditional “shall” statements** express individual functional and non-functional requirements in a clear, testable form. Each requirement will have a unique identifier, priority, source, and verification method.
-- **User stories** provide concise backlog items, for example: “As an aquarium owner, I want to check whether a fish can be added to my tank so that I can avoid exceeding tank capacity or introducing a compatibility conflict.” A user story does not replace the detailed acceptance criteria or the SRS requirement.
-
-Initial priorities will use the MoSCoW method:
-- **Must have:** essential to the core documented workflow.
-- **Should have:** important, but a temporary omission does not prevent the core workflow.
-- **Could have:** useful enhancement with lower urgency.
-- **Won't have in this release:** explicitly excluded from the current project scope.
-
-Priorities are provisional until stakeholder review and agreement.
-
-## 3.5 Trello-based requirements and work tracking
-
-Trello is selected as the requirements and work-tracking tool for the project. The intended board workflow is:
-
-| Trello list | Meaning |
+| Stakeholder | Main concern |
 |---|---|
-| Product Backlog | Identified requirements and improvement ideas not yet selected |
-| Ready | Items with sufficient detail and acceptance criteria to be worked on |
-| In Progress | Items currently being analyzed, designed, implemented, or documented |
-| Review / Testing | Items awaiting review, stakeholder confirmation, or verification |
-| Done | Items completed and checked against their acceptance criteria |
+| Aquarium owner/customer | Manage aquariums, fish, maintenance, alerts, fish-care assistance, and loyalty rewards |
+| Store owner/manager | Maintain inventory and store/customer-loyalty operations |
+| Cashier | Scan customer QR tokens and record eligible purchases |
+| Development team | Maintain the app, API, database, integrations, and documentation |
 
-Each requirements card should include:
-- Requirement or use-case ID and a short title.
-- User story or requirement statement.
-- Actor and business goal.
-- Priority and current status.
-- Acceptance criteria written as observable outcomes.
-- Source or evidence reference (screen, API route, database object, or stakeholder decision).
-- Links to related use cases, design elements, and test cases.
+The initial requirements were derived from:
 
-A private Trello board named **AquaBio — Project Plan** has now been created at https://trello.com/b/tcOkmoTi/aquabio-project-plan. It contains the five lists defined above: Product Backlog, Ready, In Progress, Review / Testing, and Done. Initial cards have been entered for reviewing the current SRS drafts and preparing the remaining FR, NFR, SDP, SDD, and STP deliverables. The board is now the active work-tracking location; its cards will be updated as requirements are reviewed and completed.
+| Source | Evidence used |
+|---|---|
+| Flutter screens and navigation | User-visible journeys, fields, actions, and available routes |
+| ASP.NET Core controllers and DTOs | API operations, validation, response behavior, and authorization attributes |
+| Oracle tables, keys, procedures, and triggers | Stored data, relationships, constraints, and implemented database rules |
+| Gemini, Open-Meteo, and FCM integration code | External interfaces and background operations |
+| Course project description | Required Part 2 documents and assessment deliverables |
 
-## 3.6 Validation and change control
+Code and database structures show what is currently implemented; they do not prove that each behavior is approved business policy.
 
-Before a requirement is accepted into the baseline, it must be:
-- **Clear:** written so that the intended behavior has one reasonable interpretation.
-- **Necessary:** connected to a stakeholder need or an agreed project objective.
-- **Consistent:** does not conflict with another requirement or an established system rule.
-- **Feasible:** achievable within the current architecture, schedule, and project scope.
-- **Testable:** includes an observable result that can be verified.
+## 3. Elicitation and analysis activities
 
-Each approved requirement will be linked to its source, related use case, design element, and test case where applicable. If a requirement changes, the reason, affected items, and approval decision will be recorded in the backlog and reflected in the relevant SRS sections.
+1. Review the Flutter screens and trace the actions available to a user.
+2. Review API routes, request/response models, validation, and authorization.
+3. Inspect Oracle tables, keys, constraints, procedures, and triggers.
+4. Review external-service requests and background monitoring.
+5. Group findings into the 18 use cases in the Use Case Catalog.
+6. Convert observable behavior into FRs and quality expectations into NFRs.
+7. Validate the draft with representative customers/store personnel before approving business rules.
 
-## 3.7 Current limitations and open confirmations
+**Validation status:** Steps 1–6 form the source-based initial analysis. Step 7 has not yet been completed. No interviews, surveys, or formal observations are claimed.
 
-The following points require confirmation before the SRS is baselined:
-1. Whether customer and cashier workflows are intended for separate account types. The reviewed authentication code does not establish distinct enforced roles.
-2. Whether inventory management is intended to be accessible from the main mobile navigation. Its screen and API operations exist in the repository, but the reviewed dashboard does not expose that screen.
-3. Whether mobile account registration is part of the current user journey. The API endpoint exists, but a registration screen was not verified in the reviewed Flutter flow.
-4. Whether the current fish-compatibility rules and loyalty policy values reflect approved business policy.
-5. Whether any additional store-manager or administrator workflows are in scope.
+## 4. Prioritization and tracking
 
-The initial findings and open items are recorded to avoid presenting assumptions as confirmed requirements. They will be resolved through project-team and stakeholder review before final submission.
+Requirements use MoSCoW:
+- **Must:** essential to the documented core workflows.
+- **Should:** important but can be prioritized after Must items.
+- **Could:** useful enhancement.
+- **Won't this release:** explicitly excluded.
+
+Priorities remain provisional until stakeholder review. The Trello board [AquaBio — Project Plan](https://trello.com/b/tcOkmoTi/aquabio-project-plan) tracks each item by ID, description, actor, priority, acceptance criteria, evidence, dependencies, and related requirements/tests.
+
+A requirement is accepted into the baseline only when it is clear, necessary, consistent, feasible, and testable. Changes are recorded in the backlog and applied to linked SRS, SDD, and STP sections.
+
+## 5. Open decisions
+
+| Topic | Current evidence / decision needed |
+|---|---|
+| Cashier access | A cashier scanning workflow exists, but a separate cashier role is not enforced in the reviewed authentication code. Confirm the business policy and authorization model. |
+| Inventory workflow | Screen and API endpoints exist; the reviewed dashboard does not expose the screen. Confirm navigation and store-operator permissions. |
+| Registration | API endpoint exists; a Flutter registration journey was not verified. Confirm whether it is part of this release. |
+| Fish compatibility and loyalty | Confirm that the implemented rules, thresholds, reward tiers, and voucher policies match business expectations. |
+| Administration and weather settings | Confirm whether additional manager/admin functions or configurable weather locations are required. |
+
+Until these decisions are validated, the related requirements remain provisional or partially verified.
