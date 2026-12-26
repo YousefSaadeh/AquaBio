@@ -51,20 +51,3 @@ Use these four questions to explain the documents:
 - **STP:** How will we check that AquaBio works correctly?
 
 A simple summary of the project is: AquaBio has a Flutter client, an ASP.NET Core Web API, an Oracle database, and integrations for AI assistance, weather information, and push notifications.
-
-## 3. Final Submission Checklist
-
-- [ ] Confirm the registered group has 2–3 students and the correct student names.
-- [ ] Make sure each group member can access the repository using their own GitHub account and has genuine contributions to the deliverables.
-- [ ] The repository is currently private. Give the instructor access, or make it public only if that is permitted by the instructor/course rules. Do not submit a private link that the instructor cannot open.
-- [ ] Open all four documents and check that their diagrams and relative links display correctly.
-- [ ] Confirm the project's actual status, team roles, and stakeholder decisions. Do not present pending decisions as approved facts.
-- [ ] Read and understand the documents. Rewrite or adapt the working drafts in the team's own words and verify them against the actual project.
-- [ ] If the instructor or submission platform requests a specific format (for example PDF or Word), export the four documents in that format as well as keeping them in GitHub.
-- [ ] Submit the repository link and this Part 2 index through the submission channel specified by the instructor.
-
-## 4. Academic Integrity and Status
-
-The course project description explicitly warns that copying and pasting from any source, including generative AI tools, can result in a zero mark. These repository documents are working drafts and study aids. The student team must review, understand, correct, and rewrite/adapt the content to reflect its own work before submission and must be able to explain it individually during the discussion.
-
-The course description specifies the four Part 2 document names and Week 7 milestone. It does not specify a single mandatory file format or provide a submission-platform URL in the project description. Follow any newer instructions announced by the instructor.
